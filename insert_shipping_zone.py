@@ -1,5 +1,6 @@
 import os
 import sys
+from getpass import getpass
 
 
 def get_db_config():
@@ -51,10 +52,7 @@ PREPAID_AREA_ROW = (1, 24, 1710164336, 2, "1", 0, "green_zone", 1, 0)
 def get_connection():
     db_config = get_db_config()
     if not db_config["password"]:
-        raise RuntimeError(
-            "Missing CI_DB_PASSWORD environment variable. "
-            "Set it before running this tool."
-        )
+        db_config["password"] = getpass("Enter database password: ")
 
     try:
         import mysql.connector

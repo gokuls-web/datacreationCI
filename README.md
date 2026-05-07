@@ -54,12 +54,6 @@ The project uses:
 
 ## Database Configuration
 
-Before running the script, set the database password as an environment variable:
-
-```powershell
-$env:CI_DB_PASSWORD="your_database_password"
-```
-
 The script uses these defaults unless you override them:
 
 ```text
@@ -68,7 +62,19 @@ CI_DB_USER=web_user
 CI_DB_NAME=purplle_purplle2
 ```
 
-You can also override them in PowerShell:
+When you run the script, it asks for the database password in the terminal:
+
+```text
+Enter database password:
+```
+
+You can still set the password through an environment variable if you do not want to type it each time:
+
+```powershell
+$env:CI_DB_PASSWORD="your_database_password"
+```
+
+You can also override the default host, user, and database name in PowerShell:
 
 ```powershell
 $env:CI_DB_HOST="10.14.0.210"
@@ -90,12 +96,6 @@ Install dependencies:
 
 ```bash
 pip install -r requirements.txt
-```
-
-Set the database password:
-
-```powershell
-$env:CI_DB_PASSWORD="your_database_password"
 ```
 
 Run the script:
@@ -152,6 +152,16 @@ Enter area_id where this CI setup should be applied: 456
 
 This value also must be a whole number.
 
+### 3. Enter Database Password
+
+After the input values are accepted, the script asks:
+
+```text
+Enter database password:
+```
+
+Type the database password and press `Enter`.
+
 ## Successful Run Output
 
 After a successful run, the terminal prints:
@@ -187,4 +197,4 @@ Inputs used: area_id=456, carrier_id=123, driver=mysql.connector
 - The script only accepts whole numbers for `carrier_id` and `area_id`.
 - All database changes are made in a single transaction.
 - Existing COD and prepaid mappings for the selected `area_id` are deactivated before the new mappings are inserted and activated.
-- Database password should be provided through `CI_DB_PASSWORD`, not written directly in code.
+- Database password is requested in the terminal if `CI_DB_PASSWORD` is not already set.
