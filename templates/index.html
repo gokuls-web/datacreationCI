@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Creation for New CI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="intro">
+            <div>
+                <p class="eyebrow">CI Operations Dashboard</p>
+                <h1>Data Creation for New CI</h1>
+                <p class="summary">
+                    Create Local and Regional shipping zone setup for a selected carrier and area.
+                    The dashboard updates the same tables as the terminal script and runs everything in one transaction.
+                </p>
+            </div>
+        </section>
+
+        <section class="layout">
+            <form class="panel form-panel" method="post">
+                <h2>Create CI Shipping Data</h2>
+
+                <label for="carrier_id">Carrier ID</label>
+                <input
+                    id="carrier_id"
+                    name="carrier_id"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Example: 123"
+                    required
+                >
+                <p class="help">Enter the carrier ID for which the new shipping zones should be created.</p>
+
+                <label for="area_id">Area ID</label>
+                <input
+                    id="area_id"
+                    name="area_id"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Example: 456"
+                    required
+                >
+                <p class="help">Enter the area ID where the new Local and Regional zone setup should apply.</p>
+
+                <label class="check">
+                    <input type="checkbox" name="confirm_changes" value="yes" required>
+                    <span>I confirm this will update the database for the entered area and carrier.</span>
+                </label>
+
+                <button type="submit">Create CI Data</button>
+            </form>
+
+            <aside class="panel details-panel">
+                <h2>What This Dashboard Does</h2>
+                <ol>
+                    <li>Deactivates existing COD and prepaid area mappings for the entered area.</li>
+                    <li>Creates Local and Regional records in shipping_zone.</li>
+                    <li>Adds shipping cost slabs for each new zone.</li>
+                    <li>Adds COD and prepaid area records for each new zone.</li>
+                    <li>Activates the new area, carrier, and zone combinations.</li>
+                </ol>
+                <p class="note">If a database step fails, all changes are rolled back.</p>
+            </aside>
+        </section>
+
+        {% if error %}
+            <section class="message error">
+                <h2>Insert Failed</h2>
+                <p>{{ error }}</p>
+            </section>
+        {% endif %}
+
+        {% if result %}
+            <section class="message success">
+                <h2>Insert Completed Successfully</h2>
+                <div class="result-grid">
+                    <div>
+                        <span>Zone IDs Created</span>
+                        <strong>{{ result.zone_ids }}</strong>
+                    </div>
+                    <div>
+                        <span>Shipping Zone Rows</span>
+                        <strong>{{ result.shipping_zone_rows }}</strong>
+                    </div>
+                    <div>
+                        <span>Shipping Cost Rows</span>
+                        <strong>{{ result.shipping_cost_rows }}</strong>
+                    </div>
+                    <div>
+                        <span>COD Area Rows</span>
+                        <strong>{{ result.shipping_codarea_rows }}</strong>
+                    </div>
+                    <div>
+                        <span>Prepaid Area Rows</span>
+                        <strong>{{ result.shipping_prepaidarea_rows }}</strong>
+                    </div>
+                    <div>
+                        <span>COD Rows Deactivated</span>
+                        <strong>{{ result.deactivated_codarea_rows }}</strong>
+                    </div>
+                    <div>
+                        <span>Prepaid Rows Deactivated</span>
+                        <strong>{{ result.deactivated_prepaidarea_rows }}</strong>
+                    </div>
+                    <div>
+                        <span>Database Driver</span>
+                        <strong>{{ result.driver }}</strong>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
