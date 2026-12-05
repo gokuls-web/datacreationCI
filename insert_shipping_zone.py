@@ -1,11 +1,15 @@
 import os
 import sys
-from getpass import getpass
+
+from dotenv import load_dotenv
+
+
+load_dotenv()
 
 
 def get_db_config():
     return {
-        "host": os.getenv("CI_DB_HOST", "10.14.0.210"),
+        "host": os.getenv("CI_DB_HOST", "10.14.0.34"),
         "user": os.getenv("CI_DB_USER", "web_user"),
         "password": os.getenv("CI_DB_PASSWORD", ""),
         "database": os.getenv("CI_DB_NAME", "purplle_purplle2"),
@@ -51,8 +55,6 @@ PREPAID_AREA_ROW = (1, 24, 1710164336, 2, "1", 0, "green_zone", 1, 0)
 
 def get_connection():
     db_config = get_db_config()
-    if not db_config["password"]:
-        db_config["password"] = getpass("Enter database password: ")
 
     try:
         import mysql.connector
